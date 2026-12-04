@@ -8,9 +8,9 @@ on:
 
 env:
   GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
-  BASE_BRANCH: canary
+  BASE_BRANCH: main
   AI_GENERATION_ENABLED: false
-  PR_TITLE: "Merge Feature Branch into Canary"
+  PR_TITLE: "Merge Feature Branch into Main"
   PR_DESCRIPTION: ""
 
 jobs:
