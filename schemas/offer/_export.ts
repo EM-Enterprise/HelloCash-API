@@ -3,3 +3,5 @@ export type { OfferDetailResource } from '@/schemas/offer/OfferDetailResource'
 // export type { OfferCollection } from '@/schemas/offer/OfferCollection'
 
 export type { CreateOfferParams, CreateOfferItemParams } from '@/schemas/offer/OfferCreate'
+
+export { GetOffersParamsSchema } from '@/api/offer/getOffers'

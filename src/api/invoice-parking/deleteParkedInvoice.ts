@@ -1,7 +1,7 @@
 import POST from '@/fetch/POST'
 import { z } from 'zod'
 
-const DeleteParkedInvoiceSchema = z.object({
+export const DeleteParkedInvoiceSchema = z.object({
   employee_id: z.number().int().min(1),
   reason: z.string().min(1).max(255),
 })

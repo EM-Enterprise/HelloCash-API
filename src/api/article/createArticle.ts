@@ -17,7 +17,7 @@ import { z } from 'zod'
  * The server calculates and stores monetary values with
  * four decimal places.
  */
-const CreateArticleSchema = z.object({
+export const CreateArticleSchema = z.object({
   name: z.string().min(1).max(150),
 
   tax_rate: z.number().min(0).max(100),

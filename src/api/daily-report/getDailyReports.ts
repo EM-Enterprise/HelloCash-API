@@ -16,7 +16,7 @@ import { z } from 'zod'
  * Pagination defaults to 25 reports per page,
  * starting at offset 0.
  */
-const GetDailyReportsParamsSchema = PaginationParamsSchema.safeExtend({
+export const GetDailyReportsParamsSchema = PaginationParamsSchema.safeExtend({
   from: DateInputSchema.optional(),
   to: DateInputSchema.optional(),
 })
