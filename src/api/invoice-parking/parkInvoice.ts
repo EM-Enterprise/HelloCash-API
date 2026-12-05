@@ -36,16 +36,16 @@ const ParkInvoiceItemSchema = z
     path: ['discount_value'],
   })
 
-export type ParkInvoiceItem = z.input<typeof ParkInvoiceItemSchema>
+export type ParkedInvoiceItemProps = z.input<typeof ParkInvoiceItemSchema>
 
-export const ParkInvoiceSchema = z.object({
+export const ParkedInvoiceSchema = z.object({
   name: z.string().min(1).max(150),
   items: z.array(ParkInvoiceItemSchema).min(1).max(100),
   discount_percent: z.number().int().min(0).max(100).default(0),
   reference: z.boolean().default(false),
 })
 
-export type ParkInvoice = z.input<typeof ParkInvoiceSchema>
+export type ParkedInvoiceProps = z.input<typeof ParkedInvoiceSchema>
 
 const ParkInvoiceResponseSchema = createResourceResponseSchema(ParkedInvoiceDetailResourceSchema)
 
@@ -70,8 +70,8 @@ const ParkInvoiceResponseSchema = createResourceResponseSchema(ParkedInvoiceDeta
  *
  * @see https://myhellocash.com/api/v2/parked-invoices
  */
-export async function parkInvoice(invoice: ParkInvoice): Promise<ParkedInvoiceDetailResource> {
-  const body = ParkInvoiceSchema.parse(invoice)
+export async function parkInvoice(invoice: ParkedInvoiceProps): Promise<ParkedInvoiceDetailResource> {
+  const body = ParkedInvoiceSchema.parse(invoice)
 
   const response = await POST<z.input<typeof ParkInvoiceResponseSchema>>('parked-invoices', body)
 

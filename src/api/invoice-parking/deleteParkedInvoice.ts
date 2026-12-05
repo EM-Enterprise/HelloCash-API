@@ -6,7 +6,7 @@ export const DeleteParkedInvoiceSchema = z.object({
   reason: z.string().min(1).max(255),
 })
 
-export type DeleteParkedInvoiceParams = z.infer<typeof DeleteParkedInvoiceSchema>
+export type DeleteParkedInvoiceProps = z.infer<typeof DeleteParkedInvoiceSchema>
 
 const DeleteParkedInvoiceIdSchema = z.number().int()
 
@@ -32,7 +32,7 @@ const DeleteParkedInvoiceIdSchema = z.number().int()
  *
  * @see https://myhellocash.com/api/v2/parked-invoices/{id}/discard
  */
-export async function deleteParkedInvoice(id: number, params: DeleteParkedInvoiceParams): Promise<void> {
+export async function deleteParkedInvoice(id: number, params: DeleteParkedInvoiceProps): Promise<void> {
   const invoiceId = DeleteParkedInvoiceIdSchema.parse(id)
   const body = DeleteParkedInvoiceSchema.parse(params)
 
