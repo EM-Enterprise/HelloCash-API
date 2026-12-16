@@ -79,7 +79,7 @@ export const InvoiceItemSchema = z.object({
 
   service_id: z.number().int().nullable(),
   article_id: z.number().int().nullable(),
-  foreign_category: z.string().nullable(),
+  foreign_category: z.string().nullable().optional(),
 })
 
 const InvoicePaymentMethodSchema = z.object({
@@ -130,7 +130,7 @@ export const InvoiceDetailResourceSchema = z.object({
   payment_status: InvoiceResourceSchema.shape.payment_status,
 
   written_off: InvoiceWriteoffSchema.nullable(),
-  correction: InvoiceCorrectionSchema.nullable(),
+  correction: InvoiceCorrectionSchema.nullable().optional(),
 
   customer: InvoiceCustomerSchema.nullable(),
   company: InvoiceCompanySchema,
