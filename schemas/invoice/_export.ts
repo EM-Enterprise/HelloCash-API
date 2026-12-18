@@ -3,4 +3,4 @@ export type { InvoiceDetailResource, InvoiceCustomer, InvoiceItem } from '@/sche
 // export type { InvoiceCollection } from '@/schemas/invoice/InvoiceCollection'
 // export type { InvoiceCreatedResource } from '@/schemas/invoice/InvoiceCreatedResource'
 
-export { GetInvoicesParamsSchema } from '@/api/invoice/getInvoices'
+export { GetInvoicesParamsSchema, GetInvoicesParams } from '@/api/invoice/getInvoices'

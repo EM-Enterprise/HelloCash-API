@@ -1,15 +1,15 @@
 import PUT from '@/fetch/PUT'
 import { ParkedInvoiceDetailResource, ParkedInvoiceDetailResourceSchema, ParkedInvoiceItemSchema } from '@/schemas/invoice-parking/ParkedInvoiceDetailResource'
 import { createResourceResponseSchema } from '@/schemas/Shared/createResourceResponseSchema'
-import { ParkInvoiceSchema } from '@/src/api/invoice-parking/parkInvoice'
+import { ParkedInvoiceSchema } from '@/src/api/invoice-parking/parkInvoice'
 import { z } from 'zod'
 
-export const UpdateParkedInvoiceSchema = ParkInvoiceSchema.pick({ name: true, items: true, discount_percent: true, reference: true }).extend({
+export const UpdateParkedInvoiceSchema = ParkedInvoiceSchema.pick({ name: true, items: true, discount_percent: true, reference: true }).extend({
   discount_percent: z.number().int().min(0).max(100).optional(),
   reference: z.boolean().optional(),
 })
 
-export type UpdateParkedInvoice = z.input<typeof UpdateParkedInvoiceSchema>
+export type UpdateParkedInvoiceProps = z.input<typeof UpdateParkedInvoiceSchema>
 
 const UpdateParkedInvoiceIdSchema = z.number().int()
 
@@ -39,7 +39,7 @@ const UpdateParkedInvoiceResponseSchema = createResourceResponseSchema(ParkedInv
  *
  * @see https://myhellocash.com/api/v2/parked-invoices/{id}
  */
-export async function updateParkedInvoice(id: number, invoice: UpdateParkedInvoice): Promise<ParkedInvoiceDetailResource> {
+export async function updateParkedInvoice(id: number, invoice: UpdateParkedInvoiceProps): Promise<ParkedInvoiceDetailResource> {
   const invoiceId = UpdateParkedInvoiceIdSchema.parse(id)
   const body = UpdateParkedInvoiceSchema.parse(invoice)
 

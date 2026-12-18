@@ -38,7 +38,9 @@ export const CreateCustomerSchema = z.object({
  * Date fields accept Date objects or ISO date strings.
  * Properties with default values may be omitted.
  */
-export type CreateCustomerParams = z.input<typeof CreateCustomerSchema>
+export type CreateCustomerInput = z.input<typeof CreateCustomerSchema>
+export type CreateCustomerType = z.infer<typeof CreateCustomerSchema>
+export type CreateCustomerOutput = z.output<typeof CreateCustomerSchema>
 
 const CreateCustomerResponseSchema = createResourceResponseSchema(CustomerDetailResourceSchema)
 
@@ -63,7 +65,7 @@ const CreateCustomerResponseSchema = createResourceResponseSchema(CustomerDetail
  *
  * @see https://myhellocash.com/api/v2/customers
  */
-export async function createCustomer(customer: CreateCustomerParams): Promise<CustomerDetailResource> {
+export async function createCustomer(customer: CreateCustomerInput): Promise<CustomerDetailResource> {
   const body = CreateCustomerSchema.parse(customer)
 
   const response = await POST<z.input<typeof CreateCustomerResponseSchema>>('customers', body)
