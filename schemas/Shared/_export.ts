@@ -1,2 +1,1 @@
-export type * from '@/schemas/Shared/PaginationSchema'
-export { PaginationInputSchema, PaginationResponseSchema } from '@/schemas/Shared/PaginationSchema'
+export * from '@/schemas/Shared/PaginationSchema'
