@@ -1,7 +1,7 @@
 import GET from '@/fetch/GET'
 import { DailyReportCollection, DailyReportCollectionSchema } from '@/schemas/daily-report/DailyReportCollection'
 import { DateInputSchema } from '@/schemas/Shared/DateInputSchema'
-import { PaginationParamsSchema } from '@/schemas/Shared/PaginationSchema'
+import { PaginationInputSchema } from '@/schemas/Shared/PaginationSchema'
 import { z } from 'zod'
 
 /**
@@ -16,7 +16,7 @@ import { z } from 'zod'
  * Pagination defaults to 25 reports per page,
  * starting at offset 0.
  */
-export const GetDailyReportsParamsSchema = PaginationParamsSchema.safeExtend({
+export const GetDailyReportsParamsSchema = PaginationInputSchema.safeExtend({
   from: DateInputSchema.optional(),
   to: DateInputSchema.optional(),
 })

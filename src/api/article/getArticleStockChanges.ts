@@ -1,9 +1,9 @@
 import GET from '@/fetch/GET'
 import { ArticleStockChangeCollection, ArticleStockChangeCollectionSchema, validateArticleStockChangeCollection } from '@/schemas/article/stock-changes/ArticleStockChangeCollection'
-import { PaginationParamsSchema } from '@/schemas/Shared/PaginationSchema'
+import { PaginationInputSchema } from '@/schemas/Shared/PaginationSchema'
 import { z } from 'zod'
 
-export type GetArticleStockChangesParams = z.input<typeof PaginationParamsSchema>
+export type GetArticleStockChangesParams = z.input<typeof PaginationInputSchema>
 
 const GetArticleStockChangesIdSchema = z.number().int()
 
@@ -32,7 +32,7 @@ const GetArticleStockChangesIdSchema = z.number().int()
  */
 export async function getArticleStockChanges(id: z.infer<typeof GetArticleStockChangesIdSchema>, params: GetArticleStockChangesParams = {}): Promise<ArticleStockChangeCollection> {
   const articleId = GetArticleStockChangesIdSchema.parse(id)
-  const query = PaginationParamsSchema.parse(params)
+  const query = PaginationInputSchema.parse(params)
 
   const response = await GET<z.input<typeof ArticleStockChangeCollectionSchema>>(`articles/${articleId}/stock-changes`, query)
 

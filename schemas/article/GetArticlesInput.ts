@@ -1,4 +1,4 @@
-import { PaginationParamsSchema } from '@/schemas/_export'
+import { PaginationInputSchema } from '@/schemas/_export'
 import z from 'zod'
 
 /**
@@ -10,7 +10,7 @@ import z from 'zod'
  * Pagination defaults to 25 articles per page, starting at
  * offset 0. Only active articles are returned by default.
  */
-export const GetArticlesInputSchema = PaginationParamsSchema.safeExtend({
+export const GetArticlesInputSchema = PaginationInputSchema.safeExtend({
   category_id: z.number().int().min(0).optional(),
   manufacturer_id: z.number().int().min(0).optional(),
   search: z.string().max(100).optional(),

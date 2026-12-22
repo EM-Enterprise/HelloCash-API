@@ -1,9 +1,9 @@
 import GET from '@/fetch/GET'
 import { CustomerCollection, CustomerCollectionSchema, validateCustomerCollection } from '@/schemas/customer/CustomerCollection'
-import { PaginationParamsSchema } from '@/schemas/Shared/PaginationSchema'
+import { PaginationInputSchema } from '@/schemas/Shared/PaginationSchema'
 import { z } from 'zod'
 
-export const GetCustomersParamsSchema = PaginationParamsSchema.safeExtend({
+export const GetCustomersParamsSchema = PaginationInputSchema.safeExtend({
   country_code: z.enum(['at', 'de', 'cz', 'ch', 'sk', 'hu', 'bg', 'pl', 'ro', 'fr', 'es', 'AT', 'DE', 'CZ', 'CH', 'SK', 'HU', 'BG', 'PL', 'RO', 'FR', 'ES']).optional(),
   only_trashed: z.boolean().default(false),
   search: z.string().max(255).optional(),

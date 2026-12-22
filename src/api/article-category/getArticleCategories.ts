@@ -1,9 +1,9 @@
 import GET from '@/fetch/GET'
 import { ArticleCategoryCollection, ArticleCategoryCollectionSchema, validateArticleCategoryCollection } from '@/schemas/article-category/ArticleCategoryCollection'
-import { PaginationParamsSchema } from '@/schemas/Shared/PaginationSchema'
+import { PaginationInputSchema } from '@/schemas/Shared/PaginationSchema'
 import { z } from 'zod'
 
-export const GetArticleCategoriesParamsSchema = PaginationParamsSchema.safeExtend({
+export const GetArticleCategoriesParamsSchema = PaginationInputSchema.safeExtend({
   search: z.string().max(100).optional(),
   status: z.enum(['active', 'inactive', 'all']).default('active'),
 })
