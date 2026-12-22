@@ -3,6 +3,6 @@ export type { ArticleDetailResource } from '@/schemas/article/ArticleDetailResou
 // export type { ArticleCollection } from '@/schemas/article/ArticleCollection'
 export type { ArticleStockChangeResource } from '@/schemas/article/stock-changes/ArticleStockChangeResource'
 
-export { CreateArticleSchema, CreateArticleParams } from '@/api/article/createArticle'
+export * from '@/schemas/article/CreateArticleInput'
 export { GetArticlesParamsSchema, GetArticlesParams } from '@/api/article/getArticles'
 export { UpdateArticleStockSchema, UpdateArticleStockParams } from '@/api/article/updateArticleStock'
