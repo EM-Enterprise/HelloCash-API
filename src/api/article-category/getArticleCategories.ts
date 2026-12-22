@@ -1,5 +1,5 @@
 import GET from '@/fetch/GET'
-import { ArticleCategoryCollection, ArticleCategoryCollectionSchema, validateArticleCategoryCollection } from '@/schemas/article-category/ArticleCategoryCollection'
+import { ArticleCategoryCollection, ArticleCategoryCollectionSchema } from '@/schemas/article-category/ArticleCategoryCollection'
 import { PaginationInputSchema } from '@/schemas/Shared/PaginationSchema'
 import { z } from 'zod'
 
@@ -33,5 +33,5 @@ export async function getArticleCategories(params: GetArticleCategoriesParams = 
 
   const response = await GET<z.input<typeof ArticleCategoryCollectionSchema>>('article-categories', query)
 
-  return validateArticleCategoryCollection(response)
+  return ArticleCategoryCollectionSchema.parse(response)
 }
