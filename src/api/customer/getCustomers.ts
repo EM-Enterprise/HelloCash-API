@@ -1,16 +1,7 @@
 import GET from '@/fetch/GET'
-import { CustomerCollection, CustomerCollectionSchema, validateCustomerCollection } from '@/schemas/customer/CustomerCollection'
-import { PaginationInputSchema } from '@/schemas/Shared/PaginationSchema'
+import { CustomerCollection, CustomerCollectionSchema } from '@/schemas/customer/CustomerCollection'
+import { GetCustomersInput, GetCustomersInputSchema } from '@/schemas/customer/GetCustomersInput'
 import { z } from 'zod'
-
-export const GetCustomersParamsSchema = PaginationInputSchema.safeExtend({
-  country_code: z.enum(['at', 'de', 'cz', 'ch', 'sk', 'hu', 'bg', 'pl', 'ro', 'fr', 'es', 'AT', 'DE', 'CZ', 'CH', 'SK', 'HU', 'BG', 'PL', 'RO', 'FR', 'ES']).optional(),
-  only_trashed: z.boolean().default(false),
-  search: z.string().max(255).optional(),
-  with_trashed: z.boolean().default(false),
-})
-
-export type GetCustomersParams = z.input<typeof GetCustomersParamsSchema>
 
 /**
  * Retrieves a paginated collection of customers.
@@ -30,10 +21,10 @@ export type GetCustomersParams = z.input<typeof GetCustomersParamsSchema>
  *
  * @see https://myhellocash.com/api/v2/customers
  */
-export async function getCustomers(params: GetCustomersParams = {}): Promise<CustomerCollection> {
-  const query = GetCustomersParamsSchema.parse(params)
+export async function getCustomers(params: GetCustomersInput = {}): Promise<CustomerCollection> {
+  const query = GetCustomersInputSchema.parse(params)
 
   const response = await GET<z.input<typeof CustomerCollectionSchema>>('customers', query)
 
-  return validateCustomerCollection(response)
+  return CustomerCollectionSchema.parse(response)
 }
