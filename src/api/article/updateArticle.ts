@@ -61,7 +61,7 @@ export const UpdateArticleSchema = z.object({
 })
 
 export type UpdateArticleParams = z.input<typeof UpdateArticleSchema>
-export const { instantiateUpdateArticle, safeParseUpdateArticle, validateUpdateArticle } = createSchemaUtils({ UpdateArticleSchema })
+export const UpdateArticleSchemaUtils = createSchemaUtils(UpdateArticleSchema)
 
 const UpdateArticleIdSchema = z.number().int()
 

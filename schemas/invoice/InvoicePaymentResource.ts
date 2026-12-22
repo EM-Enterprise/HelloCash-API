@@ -13,4 +13,4 @@ export const InvoicePaymentResourceSchema = z.object({
 
 export type InvoicePaymentResource = z.infer<typeof InvoicePaymentResourceSchema>
 
-export const { safeParseInvoicePaymentResource, validateInvoicePaymentResource, instantiateInvoicePaymentResource } = createSchemaUtils({ InvoicePaymentResourceSchema })
+export const InvoicePaymentResourceSchemaUtils = createSchemaUtils(InvoicePaymentResourceSchema)

@@ -7,4 +7,4 @@ export const ParkedInvoiceCollectionSchema = createCollectionSchema(ParkedInvoic
 
 export type ParkedInvoiceCollection = z.infer<typeof ParkedInvoiceCollectionSchema>
 
-export const { instantiateParkedInvoiceCollection, safeParseParkedInvoiceCollection, validateParkedInvoiceCollection } = createSchemaUtils({ ParkedInvoiceCollectionSchema })
+export const ParkedInvoiceCollectionSchemaUtils = createSchemaUtils(ParkedInvoiceCollectionSchema)

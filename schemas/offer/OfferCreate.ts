@@ -26,4 +26,4 @@ export const CreateOfferSchema = z.object({
 
 export type CreateOfferParams = z.input<typeof CreateOfferSchema>
 
-export const { validateCreateOffer, safeParseCreateOffer } = createSchemaUtils({ CreateOfferSchema })
+export const CreateOfferSchemaUtils = createSchemaUtils(CreateOfferSchema)

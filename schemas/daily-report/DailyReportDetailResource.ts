@@ -170,4 +170,4 @@ export const DailyReportDetailResourceSchema = z.object({
 
 export type DailyReportDetailResource = z.infer<typeof DailyReportDetailResourceSchema>
 
-export const { instantiateDailyReportDetailResource, safeParseDailyReportDetailResource, validateDailyReportDetailResource } = createSchemaUtils({ DailyReportDetailResourceSchema })
+export const DailyReportDetailResourceSchemaUtils = createSchemaUtils(DailyReportDetailResourceSchema)

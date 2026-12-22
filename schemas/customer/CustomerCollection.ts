@@ -16,4 +16,4 @@ export const CustomerCollectionSchema = createCollectionSchema(CustomerResourceS
 
 export type CustomerCollection = z.infer<typeof CustomerCollectionSchema>
 
-export const { instantiateCustomerCollection, safeParseCustomerCollection, validateCustomerCollection } = createSchemaUtils({ CustomerCollectionSchema })
+export const CustomerCollectionSchemaUtils = createSchemaUtils(CustomerCollectionSchema)

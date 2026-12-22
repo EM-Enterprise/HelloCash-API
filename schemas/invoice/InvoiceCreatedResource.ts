@@ -17,4 +17,4 @@ export const InvoiceCreatedResourceSchema = z.object({
 
 export type InvoiceCreatedResource = z.infer<typeof InvoiceCreatedResourceSchema>
 
-export const { instantiateInvoiceCreatedResource, safeParseInvoiceCreatedResource, validateInvoiceCreatedResource } = createSchemaUtils({ InvoiceCreatedResourceSchema })
+export const InvoiceCreatedResourceSchemaUtils = createSchemaUtils(InvoiceCreatedResourceSchema)

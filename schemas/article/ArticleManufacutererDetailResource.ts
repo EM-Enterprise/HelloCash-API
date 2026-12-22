@@ -15,6 +15,4 @@ export const ArticleManufacturerDetailResourceSchema = z.object({
 
 export type ArticleManufacturerDetailResource = z.infer<typeof ArticleManufacturerDetailResourceSchema>
 
-export const { instantiateArticleManufacturerDetailResource, safeParseArticleManufacturerDetailResource, validateArticleManufacturerDetailResource } = createSchemaUtils({
-  ArticleManufacturerDetailResourceSchema,
-})
+export const ArticleManufacturerDetailResourceSchemaUtils = createSchemaUtils(ArticleManufacturerDetailResourceSchema)

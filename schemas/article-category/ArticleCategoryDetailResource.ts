@@ -4,6 +4,4 @@ import { z } from 'zod'
 
 export type ArticleCategoryDetailResource = z.infer<typeof ArticleCategoryResourceSchema>
 
-export const { instantiateArticleCategoryDetailResource, safeParseArticleCategoryDetailResource, validateArticleCategoryDetailResource } = createSchemaUtils({
-  ArticleCategoryDetailResourceSchema: ArticleCategoryResourceSchema,
-})
+export const ArticleCategoryDetailResourceSchemaUtils = createSchemaUtils(ArticleCategoryResourceSchema)

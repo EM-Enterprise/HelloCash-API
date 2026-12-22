@@ -6,4 +6,4 @@ import { z } from 'zod'
 export const ArticleManufacturerCollectionSchema = createCollectionSchema(ArticleManufacturerResourceSchema)
 
 export type ArticleManufacturerCollection = z.infer<typeof ArticleManufacturerCollectionSchema>
-export const { instantiateArticleManufacturerCollection, safeParseArticleManufacturerCollection, validateArticleManufacturerCollection } = createSchemaUtils({ ArticleManufacturerCollectionSchema })
+export const ArticleManufacturerCollectionSchemaUtils = createSchemaUtils(ArticleManufacturerCollectionSchema)

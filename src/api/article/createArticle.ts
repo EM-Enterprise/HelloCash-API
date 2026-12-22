@@ -64,7 +64,7 @@ export const CreateArticleSchema = z.object({
 
 export type CreateArticleParams = z.input<typeof CreateArticleSchema>
 
-export const { instantiateCreateArticleParams, safeParseCreateArticleParams, validateCreateArticleParams } = createSchemaUtils({ CreateArticleParamsSchema: CreateArticleSchema })
+export const CreateArticleSchemaUtils = createSchemaUtils(CreateArticleSchema)
 
 const CreateArticleResponseSchema = createResourceResponseSchema(ArticleDetailResourceSchema)
 

@@ -39,4 +39,4 @@ export const DailyReportCollectionSchema = createCollectionSchema(DailyReportRes
 
 export type DailyReportCollection = z.infer<typeof DailyReportCollectionSchema>
 
-export const { instantiateDailyReportCollection, safeParseDailyReportCollection, validateDailyReportCollection } = createSchemaUtils({ DailyReportCollectionSchema })
+export const DailyReportCollectionSchemaUtils = createSchemaUtils(DailyReportCollectionSchema)

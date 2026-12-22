@@ -7,4 +7,4 @@ export const OfferCollectionSchema = createCollectionSchema(OfferResourceSchema)
 
 export type OfferCollection = z.infer<typeof OfferCollectionSchema>
 
-export const { safeParseOfferCollection, validateOfferCollection } = createSchemaUtils({ OfferCollectionSchema })
+export const OfferCollectionSchemaUtils = createSchemaUtils(OfferCollectionSchema)

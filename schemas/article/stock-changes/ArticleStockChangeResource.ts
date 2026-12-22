@@ -25,4 +25,4 @@ export const ArticleStockChangeResourceSchema = z.object({
 
 export type ArticleStockChangeResource = z.infer<typeof ArticleStockChangeResourceSchema>
 
-export const { instantiateArticleStockChangeResource, safeParseArticleStockChangeResource, validateArticleStockChangeResource } = createSchemaUtils({ ArticleStockChangeResourceSchema })
+export const ArticleStockChangeResourceSchemaUtils = createSchemaUtils(ArticleStockChangeResourceSchema)

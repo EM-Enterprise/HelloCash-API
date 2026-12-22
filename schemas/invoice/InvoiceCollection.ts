@@ -6,4 +6,4 @@ import { z } from 'zod'
 export const InvoiceCollectionSchema = createCollectionSchema(InvoiceResourceSchema)
 
 export type InvoiceCollection = z.infer<typeof InvoiceCollectionSchema>
-export const { instantiateInvoiceCollection, safeParseInvoiceCollection, validateInvoiceCollection } = createSchemaUtils({ InvoiceCollectionSchema })
+export const InvoiceCollectionSchemaUtils = createSchemaUtils(InvoiceCollectionSchema)

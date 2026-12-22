@@ -70,4 +70,4 @@ export const ArticleDetailResourceSchema = ArticleResourceSchema.safeExtend({
 
 export type ArticleDetailResource = z.infer<typeof ArticleDetailResourceSchema>
 
-export const { instantiateArticleDetailResource, safeParseArticleDetailResource, validateArticleDetailResource } = createSchemaUtils({ ArticleDetailResourceSchema })
+export const ArticleDetailResourceSchemaUtils = createSchemaUtils(ArticleDetailResourceSchema)

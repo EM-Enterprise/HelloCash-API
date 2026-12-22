@@ -27,4 +27,4 @@ export const ArticleResourceSchema = z.object({
 
 export type ArticleResource = z.infer<typeof ArticleResourceSchema>
 
-export const { instantiateArticleResource, safeParseArticleResource, validateArticleResource } = createSchemaUtils({ ArticleResourceSchema })
+export const ArticleResourceSchemaUtils = createSchemaUtils(ArticleResourceSchema)

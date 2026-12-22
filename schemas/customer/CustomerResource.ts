@@ -29,4 +29,4 @@ export const CustomerResourceSchema = z.object({
 
 export type CustomerResource = z.infer<typeof CustomerResourceSchema>
 
-export const { instantiateCustomerResource, safeParseCustomerResource, validateCustomerResource } = createSchemaUtils({ CustomerResourceSchema })
+export const CustomerResourceSchemaUtils = createSchemaUtils(CustomerResourceSchema)

@@ -23,4 +23,4 @@ export const OfferResourceSchema = z.object({
 })
 
 export type OfferResource = z.infer<typeof OfferResourceSchema>
-export const { safeParseOfferResource, validateOfferResource } = createSchemaUtils({ OfferResourceSchema })
+export const OfferResourceSchemaUtils = createSchemaUtils(OfferResourceSchema)

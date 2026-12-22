@@ -27,4 +27,4 @@ export const ParkedInvoiceDetailResourceSchema = ParkedInvoiceResourceSchema.saf
 
 export type ParkedInvoiceDetailResource = z.infer<typeof ParkedInvoiceDetailResourceSchema>
 
-export const { instantiateParkedInvoiceDetailResource, safeParseParkedInvoiceDetailResource, validateParkedInvoiceDetailResource } = createSchemaUtils({ ParkedInvoiceDetailResourceSchema })
+export const ParkedInvoiceDetailResourceSchemaUtils = createSchemaUtils(ParkedInvoiceDetailResourceSchema)

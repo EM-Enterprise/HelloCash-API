@@ -20,4 +20,4 @@ export const CustomerDetailResourceSchema = CustomerResourceSchema.safeExtend({
 
 export type CustomerDetailResource = z.infer<typeof CustomerDetailResourceSchema>
 
-export const { instantiateCustomerDetailResource, safeParseCustomerDetailResource, validateCustomerDetailResource } = createSchemaUtils({ CustomerDetailResourceSchema })
+export const CustomerDetailResourceSchemaUtils = createSchemaUtils(CustomerDetailResourceSchema)
