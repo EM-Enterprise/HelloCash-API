@@ -1,5 +1,4 @@
 import httpRequest from '@/fetch/HttpRequest'
-import { getAuthorization } from '@/config/authorization'
 
 /**
  * Performs an authenticated DELETE request to the API.
@@ -15,7 +14,6 @@ export default async function DELETE<T = void>(subRoute: string): Promise<T> {
   const requestRoute = `https://myhellocash.com/api/v2/${subRoute}`
 
   return httpRequest<T>({
-    authorizationToken: getAuthorization(),
     endpoint: requestRoute,
     method: 'DELETE',
   })

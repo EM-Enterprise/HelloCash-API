@@ -1,10 +1,9 @@
-import httpRequest, { RequestProps } from '@/fetch/HttpRequest'
-import { getAuthorization } from '@/config/authorization'
+import httpRequest from '@/fetch/HttpRequest'
 
 /**
  * @internal
  */
-export default async function POST<T>(subRoute: string, body: RequestProps['body']) {
+export default async function POST<T>(subRoute: string, body: any) {
   let requestRoute = `https://myhellocash.com/api/v2/${subRoute}`
-  return httpRequest<T>({ authorizationToken: getAuthorization(), endpoint: requestRoute, body, method: 'POST' })
+  return httpRequest<T>({ endpoint: requestRoute, body, method: 'POST' })
 }

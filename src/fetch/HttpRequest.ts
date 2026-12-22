@@ -1,3 +1,6 @@
+import { getAuthorization } from '@/config/authorization'
+import { HttpError, HttpRequestInput, HttpRequestInputSchema } from '@/schemas/fetch/HttpRequest'
+
 /**
  * @internal
  */
@@ -16,21 +19,21 @@ export interface RequestProps {
 /**
  * @internal
  */
-export default async function httpRequest<T>({ endpoint, authorizationToken, body, method }: RequestProps): Promise<T | never> {
-  const response = await fetch(endpoint, {
-    method: method,
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': authorizationToken,
-    },
-    body: body ? JSON.stringify(body) : undefined,
-  })
+export default async function httpRequest<T>(props: HttpRequestInput): Promise<T | never> {
+  const { endpoint, method, body } = HttpRequestInputSchema.parse(props)
+
+  const headers = new Headers()
+  headers.set('Content-Type', 'application/json')
+  headers.set('Authorization', getAuthorization())
+
+  const response = await fetch(endpoint, { method, headers, body })
+
+  let responseText = await response.text()
 
   if (!response.ok) {
-    throw new Error(`${response.status}: ${await response.text()}`)
+    throw new HttpError(response.status, responseText)
   }
 
-  const responseText = await response.text()
   if (responseText.trim().length === 0) {
     return undefined as T
   }

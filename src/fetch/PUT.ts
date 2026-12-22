@@ -1,5 +1,5 @@
-import httpRequest, { RequestProps } from '@/fetch/HttpRequest'
-import { getAuthorization } from '@/config/authorization'
+import httpRequest from '@/fetch/HttpRequest'
+import { HttpRequestInput } from '@/schemas/fetch/HttpRequest'
 
 /**
  * Performs an authenticated PUT request to the API.
@@ -14,11 +14,10 @@ import { getAuthorization } from '@/config/authorization'
  * @param body - The request body to send.
  * @returns The response data.
  */
-export default async function PUT<T>(subRoute: string, body: RequestProps['body']): Promise<T> {
+export default async function PUT<T>(subRoute: string, body: any): Promise<T> {
   const requestRoute = `https://myhellocash.com/api/v2/${subRoute}`
 
   return httpRequest<T>({
-    authorizationToken: getAuthorization(),
     endpoint: requestRoute,
     method: 'PUT',
     body,
