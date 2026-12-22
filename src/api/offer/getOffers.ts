@@ -1,21 +1,6 @@
 import GET from '@/fetch/GET'
-import { OfferCollection, validateOfferCollection } from '@/schemas/offer/OfferCollection'
-import { z } from 'zod'
-
-export const GetOffersParamsSchema = z.object({
-  archived: z.boolean().default(false),
-  customer_id: z.number().int().min(1).optional(),
-  from: z.string().optional(),
-  limit: z.number().int().min(1).max(250).default(25),
-  offset: z.number().int().min(0).default(0),
-  order: z.enum(['asc', 'desc']).default('desc'),
-  search: z.string().max(256).optional(),
-  sort: z.enum(['created_at', 'number', 'gross_total']).default('created_at'),
-  status: z.enum(['open', 'commissioned', 'all']).optional(),
-  to: z.string().optional(),
-})
-
-export type GetOffersParams = z.input<typeof GetOffersParamsSchema>
+import { GetOffersInput, GetOffersInputSchema } from '@/schemas/offer/GetOffersInput'
+import { OfferCollection, OfferCollectionSchema } from '@/schemas/offer/OfferCollection'
 
 /**
  * Retrieves a paginated collection of offers.
@@ -32,10 +17,10 @@ export type GetOffersParams = z.input<typeof GetOffersParamsSchema>
  *
  * @see https://myhellocash.com/docs/api/operations/offer.index
  */
-export async function getOffers(params: GetOffersParams = {}): Promise<OfferCollection> {
-  const query = GetOffersParamsSchema.parse(params)
+export async function getOffers(params: GetOffersInput = {}): Promise<OfferCollection> {
+  const query = GetOffersInputSchema.parse(params)
 
   const response = await GET<OfferCollection>('offers', query)
 
-  return validateOfferCollection(response)
+  return OfferCollectionSchema.parse(response)
 }
