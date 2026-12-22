@@ -4,5 +4,5 @@ export type { ArticleDetailResource } from '@/schemas/article/ArticleDetailResou
 export type { ArticleStockChangeResource } from '@/schemas/article/stock-changes/ArticleStockChangeResource'
 
 export * from '@/schemas/article/CreateArticleInput'
-export { GetArticlesParamsSchema, GetArticlesParams } from '@/api/article/getArticles'
+export * from '@/schemas/article/GetArticlesInput'
 export { UpdateArticleStockSchema, UpdateArticleStockParams } from '@/api/article/updateArticleStock'
