@@ -1,10 +1,10 @@
 import PUT from '@/fetch/PUT'
-import { ParkedInvoiceDetailResource, ParkedInvoiceDetailResourceSchema, ParkedInvoiceItemSchema } from '@/schemas/invoice-parking/ParkedInvoiceDetailResource'
+import { ParkedInvoiceDetailResource, ParkedInvoiceDetailResourceSchema } from '@/schemas/invoice-parking/ParkedInvoiceDetailResource'
+import { ParkedInvoiceInputSchema } from '@/schemas/invoice-parking/ParkInvoiceInput'
 import { createResourceResponseSchema } from '@/schemas/Shared/createResourceResponseSchema'
-import { ParkedInvoiceSchema } from '@/src/api/invoice-parking/parkInvoice'
 import { z } from 'zod'
 
-export const UpdateParkedInvoiceSchema = ParkedInvoiceSchema.pick({ name: true, items: true, discount_percent: true, reference: true }).extend({
+export const UpdateParkedInvoiceSchema = ParkedInvoiceInputSchema.pick({ name: true, items: true, discount_percent: true, reference: true }).extend({
   discount_percent: z.number().int().min(0).max(100).optional(),
   reference: z.boolean().optional(),
 })
