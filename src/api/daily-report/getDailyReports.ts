@@ -1,33 +1,7 @@
 import GET from '@/fetch/GET'
 import { DailyReportCollection, DailyReportCollectionSchema } from '@/schemas/daily-report/DailyReportCollection'
-import { DateInputSchema } from '@/schemas/Shared/DateInputSchema'
-import { PaginationParamsSchema } from '@/schemas/Shared/PaginationSchema'
+import { GetDailyReportsInput, GetDailyReportsInputSchema } from '@/schemas/daily-report/GetDailyReportsInput'
 import { z } from 'zod'
-
-/**
- * Validates query parameters for retrieving daily closing reports.
- *
- * Date filters accept JavaScript Date objects or ISO date
- * strings and are automatically converted to YYYY-MM-DD.
- *
- * When date bounds are omitted, the API determines an
- * effective 30-day date range.
- *
- * Pagination defaults to 25 reports per page,
- * starting at offset 0.
- */
-export const GetDailyReportsParamsSchema = PaginationParamsSchema.safeExtend({
-  from: DateInputSchema.optional(),
-  to: DateInputSchema.optional(),
-})
-
-/**
- * Parameters accepted by getDailyReports().
- *
- * Date filters may be Date objects or ISO date strings.
- * All properties are optional.
- */
-export type GetDailyReportsParams = z.input<typeof GetDailyReportsParamsSchema>
 
 /**
  * Retrieves a paginated collection of finalized daily
@@ -57,8 +31,8 @@ export type GetDailyReportsParams = z.input<typeof GetDailyReportsParamsSchema>
  *
  * @see https://myhellocash.com/api/v2/reports/daily-reports
  */
-export async function getDailyReports(params: GetDailyReportsParams = {}): Promise<DailyReportCollection> {
-  const query = GetDailyReportsParamsSchema.parse(params)
+export async function getDailyReports(params: GetDailyReportsInput = {}): Promise<DailyReportCollection> {
+  const query = GetDailyReportsInputSchema.parse(params)
 
   const response = await GET<z.input<typeof DailyReportCollectionSchema>>('reports/daily-reports', query)
 

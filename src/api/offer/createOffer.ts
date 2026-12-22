@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import POST from '@/fetch/POST'
-import { CreateOfferParams, CreateOfferSchema, validateCreateOffer } from '@/schemas/offer/OfferCreate'
+import { CreateOfferParams, CreateOfferSchema } from '@/schemas/offer/OfferCreate'
 import { OfferDetailResource, OfferDetailResourceSchema } from '@/schemas/offer/OfferDetailResource'
 
 const CreateOfferResponseSchema = z.object({

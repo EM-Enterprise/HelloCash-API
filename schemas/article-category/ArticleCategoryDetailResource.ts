@@ -1,10 +1,7 @@
 import { ArticleCategoryResourceSchema } from '@/schemas/article-category/ArticleCategoryResource'
-import { useSchema } from '@/schemas/utils/useSchema'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 import { z } from 'zod'
 
 export type ArticleCategoryDetailResource = z.infer<typeof ArticleCategoryResourceSchema>
 
-export const { getDummyArticleCategoryDetailResource, safeParseArticleCategoryDetailResource, validateArticleCategoryDetailResource } = useSchema(
-  ArticleCategoryResourceSchema,
-  'ArticleCategoryDetailResource',
-)
+export const ArticleCategoryDetailResourceSchemaUtils = createSchemaUtils(ArticleCategoryResourceSchema)

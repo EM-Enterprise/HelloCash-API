@@ -1,32 +1,8 @@
 import PUT from '@/fetch/PUT'
 import { CustomerDetailResourceSchema, CustomerDetailResource } from '@/schemas/customer/CustomerDetailResource'
+import { UpdateCustomerInput, UpdateCustomerInputSchema } from '@/schemas/customer/UpdateCustomerInput'
 import { createResourceResponseSchema } from '@/schemas/Shared/createResourceResponseSchema'
-import { CreateCustomerSchema } from '@/src/api/customer/createCustomer'
 import { z } from 'zod'
-
-/**
- * Validates the properties that can be updated on a customer.
- *
- * All fields are optional. Only explicitly provided values
- * are included in the validated request body.
- *
- * Reuses the validation constraints of CreateCustomerSchema
- * without applying creation-specific default values. That means,
- * `CreateCustomerSchema` defines the extended properties as such:
- * ````
-accept_newsletter: z.boolean().default(false),
-accept_sms_newsletter: z.boolean().default(false),
-* ````
-In case we reuse those defaults incorrectly, an update that only changes the customer's name could unintentionally reset their newsletter preferences.
-
-By replacing them with z.boolean() before calling .partial(), we ensure that they remain genuinely optional.
- */
-export const UpdateCustomerSchema = CreateCustomerSchema.safeExtend({
-  accept_newsletter: z.boolean(),
-  accept_sms_newsletter: z.boolean(),
-}).partial()
-
-export type UpdateCustomerParams = z.input<typeof UpdateCustomerSchema>
 
 const UpdateCustomerIdSchema = z.number().int()
 
@@ -55,9 +31,9 @@ const UpdateCustomerResponseSchema = createResourceResponseSchema(CustomerDetail
  *
  * @see https://myhellocash.com/api/v2/customers/{id}
  */
-export async function updateCustomer(id: z.infer<typeof UpdateCustomerIdSchema>, customer: UpdateCustomerParams): Promise<CustomerDetailResource> {
+export async function updateCustomer(id: z.infer<typeof UpdateCustomerIdSchema>, customer: UpdateCustomerInput): Promise<CustomerDetailResource> {
   const customerId = UpdateCustomerIdSchema.parse(id)
-  const body = UpdateCustomerSchema.parse(customer)
+  const body = UpdateCustomerInputSchema.parse(customer)
 
   const response = await PUT<z.input<typeof UpdateCustomerResponseSchema>>(`customers/${customerId}`, body)
 

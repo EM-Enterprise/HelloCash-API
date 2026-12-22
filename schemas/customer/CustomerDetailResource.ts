@@ -1,6 +1,6 @@
 import { CustomerResourceSchema } from '@/schemas/customer/CustomerResource'
 import { DateTimeSchema } from '@/schemas/Shared/DateTimeSchema'
-import { useSchema } from '@/schemas/utils/useSchema'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 import { z } from 'zod'
 
 /**
@@ -20,4 +20,4 @@ export const CustomerDetailResourceSchema = CustomerResourceSchema.safeExtend({
 
 export type CustomerDetailResource = z.infer<typeof CustomerDetailResourceSchema>
 
-export const { getDummyCustomerDetailResource, safeParseCustomerDetailResource, validateCustomerDetailResource } = useSchema(CustomerDetailResourceSchema, 'CustomerDetailResource')
+export const CustomerDetailResourceSchemaUtils = createSchemaUtils(CustomerDetailResourceSchema)

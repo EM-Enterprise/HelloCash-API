@@ -1,14 +1,7 @@
 import GET from '@/fetch/GET'
-import { ArticleCategoryCollection, ArticleCategoryCollectionSchema, validateArticleCategoryCollection } from '@/schemas/article-category/ArticleCategoryCollection'
-import { PaginationParamsSchema } from '@/schemas/Shared/PaginationSchema'
+import { ArticleCategoryCollection, ArticleCategoryCollectionSchema } from '@/schemas/article-category/ArticleCategoryCollection'
+import { GetArticleCategoriesInput, GetArticleCategoriesInputSchema } from '@/schemas/article-category/GetArticleCategoriesInput'
 import { z } from 'zod'
-
-export const GetArticleCategoriesParamsSchema = PaginationParamsSchema.safeExtend({
-  search: z.string().max(100).optional(),
-  status: z.enum(['active', 'inactive', 'all']).default('active'),
-})
-
-export type GetArticleCategoriesParams = z.input<typeof GetArticleCategoriesParamsSchema>
 
 /**
  * Retrieves a paginated collection of article categories.
@@ -28,10 +21,10 @@ export type GetArticleCategoriesParams = z.input<typeof GetArticleCategoriesPara
  *
  * @see https://myhellocash.com/api/v2/article-categories
  */
-export async function getArticleCategories(params: GetArticleCategoriesParams = {}): Promise<ArticleCategoryCollection> {
-  const query = GetArticleCategoriesParamsSchema.parse(params)
+export async function getArticleCategories(params: GetArticleCategoriesInput = {}): Promise<ArticleCategoryCollection> {
+  const query = GetArticleCategoriesInputSchema.parse(params)
 
   const response = await GET<z.input<typeof ArticleCategoryCollectionSchema>>('article-categories', query)
 
-  return validateArticleCategoryCollection(response)
+  return ArticleCategoryCollectionSchema.parse(response)
 }

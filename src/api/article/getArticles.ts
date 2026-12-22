@@ -1,26 +1,7 @@
 import GET from '@/fetch/GET'
-import { ArticleCollection, ArticleCollectionSchema, validateArticleCollection } from '@/schemas/article/ArticleCollection'
-import { PaginationParamsSchema } from '@/schemas/Shared/PaginationSchema'
+import { ArticleCollectionSchema } from '@/schemas/article/ArticleCollection'
+import { GetArticlesInput, GetArticlesInputSchema } from '@/schemas/article/GetArticlesInput'
 import { z } from 'zod'
-
-/**
- * Query parameters for retrieving a paginated collection of articles.
- *
- * Supports filtering by category, manufacturer, supplier,
- * article status, and search term.
- *
- * Pagination defaults to 25 articles per page, starting at
- * offset 0. Only active articles are returned by default.
- */
-export const GetArticlesParamsSchema = PaginationParamsSchema.safeExtend({
-  category_id: z.number().int().min(0).optional(),
-  manufacturer_id: z.number().int().min(0).optional(),
-  search: z.string().max(100).optional(),
-  status: z.enum(['active', 'inactive', 'all']).default('active'),
-  supplier_id: z.number().int().min(0).optional(),
-})
-
-export type GetArticlesParams = z.input<typeof GetArticlesParamsSchema>
 
 /**
  * Retrieves a paginated collection of articles.
@@ -45,10 +26,10 @@ export type GetArticlesParams = z.input<typeof GetArticlesParamsSchema>
  *
  * @see https://myhellocash.com/api/v2/articles
  */
-export async function getArticles(params: GetArticlesParams = {}): Promise<ArticleCollection> {
-  const query = GetArticlesParamsSchema.parse(params)
+export async function getArticles(params: GetArticlesInput = {}) {
+  const query = GetArticlesInputSchema.parse(params)
 
   const response = await GET<z.input<typeof ArticleCollectionSchema>>('articles', query)
 
-  return validateArticleCollection(response)
+  return ArticleCollectionSchema.parse(response)
 }

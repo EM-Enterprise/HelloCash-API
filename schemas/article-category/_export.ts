@@ -1,5 +1,4 @@
-export type { ArticleCategoryResource } from '@/schemas/article-category/ArticleCategoryResource'
-export type { ArticleCategoryDetailResource } from '@/schemas/article-category/ArticleCategoryDetailResource'
-// export type { ArticleCategoryCollection } from '@/schemas/article-category/ArticleCategoryCollection'
-
-export { GetArticleCategoriesParamsSchema, GetArticleCategoriesParams } from '@/api/article-category/getArticleCategories'
+// export * from '@/schemas/article-category/ArticleCategoryCollection'
+export * from '@/schemas/article-category/ArticleCategoryDetailResource'
+export * from '@/schemas/article-category/ArticleCategoryResource'
+export * from '@/schemas/article-category/GetArticleCategoriesInput'

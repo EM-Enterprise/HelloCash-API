@@ -1,5 +1,4 @@
 import httpRequest from '@/fetch/HttpRequest'
-import { getAuthorization } from '@/config/authorization'
 
 export type QueryParamValue = string | number | boolean | null | undefined | readonly (string | number | boolean)[]
 export type QueryParams = Record<string, QueryParamValue>
@@ -35,7 +34,6 @@ export default async function GET<T>(subRoute: string, queryParams?: QueryParams
 
   return httpRequest<T>({
     method: 'GET',
-    authorizationToken: getAuthorization(),
     endpoint: url.toString(),
   })
 }

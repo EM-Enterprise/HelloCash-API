@@ -1,5 +1,5 @@
 import { getAuthorization } from '@/config/authorization'
-import { getDummyInvoiceResource } from '@/schemas/invoice/InvoiceResource'
+import { InvoiceResourceSchemaUtils } from '@/schemas/invoice/InvoiceResource'
 
 jest.mock('@/api/invoice/getInvoices', () => ({
   getInvoices: jest.fn((limit: number) => {
@@ -10,7 +10,7 @@ jest.mock('@/api/invoice/getInvoices', () => ({
         rejects(err)
       }
 
-      resolve(Array.from({ length: limit === -1 ? 10 : limit }).map(() => getDummyInvoiceResource()))
+      resolve(Array.from({ length: limit === -1 ? 10 : limit }).map(() => InvoiceResourceSchemaUtils.instantiate()))
     })
   }),
 }))

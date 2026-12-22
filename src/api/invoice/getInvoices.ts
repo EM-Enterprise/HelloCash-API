@@ -1,18 +1,7 @@
 import GET from '@/fetch/GET'
 import { z } from 'zod'
-import { DateInputSchema } from '@/schemas/Shared/DateInputSchema'
-import { InvoiceCollection, InvoiceCollectionSchema, validateInvoiceCollection } from '@/schemas/invoice/InvoiceCollection'
-
-export const GetInvoicesParamsSchema = z.object({
-  from: DateInputSchema.optional(),
-  limit: z.number().int().min(1).max(250).default(25),
-  offset: z.number().int().min(0).default(0),
-  search: z.string().max(255).optional(),
-  status: z.enum(['draft', 'completed', 'cancelled', 'all']).optional(),
-  to: DateInputSchema.optional(),
-})
-
-export type GetInvoicesParams = z.input<typeof GetInvoicesParamsSchema>
+import { InvoiceCollection, InvoiceCollectionSchema } from '@/schemas/invoice/InvoiceCollection'
+import { GetInvoicesInput, GetInvoicesInputSchema } from '@/schemas/invoice/GetInvoicesInput'
 
 /**
  * Retrieves a paginated collection of invoices.
@@ -29,10 +18,10 @@ export type GetInvoicesParams = z.input<typeof GetInvoicesParamsSchema>
  *
  * @see https://myhellocash.com/api/v2/invoices
  */
-export async function getInvoices(params: GetInvoicesParams = {}): Promise<InvoiceCollection> {
-  const query = GetInvoicesParamsSchema.parse(params)
+export async function getInvoices(params: GetInvoicesInput = {}): Promise<InvoiceCollection> {
+  const query = GetInvoicesInputSchema.parse(params)
 
   const response = await GET<z.input<typeof InvoiceCollectionSchema>>('invoices', query)
 
-  return validateInvoiceCollection(response)
+  return InvoiceCollectionSchema.parse(response)
 }

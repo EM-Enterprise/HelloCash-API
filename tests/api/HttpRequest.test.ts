@@ -7,7 +7,6 @@ describe('Testing httpRequest function ', () => {
       httpRequest({
         method: 'GET',
         endpoint: 'https://myhellocash.com/api/v2/invoices',
-        authorizationToken: 'No Token',
       }),
     ).rejects.toThrow(Error)
 
@@ -15,7 +14,6 @@ describe('Testing httpRequest function ', () => {
       httpRequest({
         method: 'GET',
         endpoint: 'https://myhellocash.com/api/v2/invoices',
-        authorizationToken: 'No Token',
       }),
     ).rejects.toThrow('[Hellocash-API]: An error occurred: Invalid authentication')
   })

@@ -1,9 +1,9 @@
 import GET from '@/fetch/GET'
-import { ArticleStockChangeCollection, ArticleStockChangeCollectionSchema, validateArticleStockChangeCollection } from '@/schemas/article/stock-changes/ArticleStockChangeCollection'
-import { PaginationParamsSchema } from '@/schemas/Shared/PaginationSchema'
+import { ArticleStockChangeCollection, ArticleStockChangeCollectionSchema } from '@/schemas/article/stock-changes/ArticleStockChangeCollection'
+import { PaginationInputSchema } from '@/schemas/Shared/PaginationSchema'
 import { z } from 'zod'
 
-export type GetArticleStockChangesParams = z.input<typeof PaginationParamsSchema>
+export type GetArticleStockChangesParams = z.input<typeof PaginationInputSchema>
 
 const GetArticleStockChangesIdSchema = z.number().int()
 
@@ -30,11 +30,11 @@ const GetArticleStockChangesIdSchema = z.number().int()
  *
  * @see https://myhellocash.com/docs/api
  */
-export async function getArticleStockChanges(id: z.infer<typeof GetArticleStockChangesIdSchema>, params: GetArticleStockChangesParams = {}): Promise<ArticleStockChangeCollection> {
+export async function getArticleStockChanges(id: z.infer<typeof GetArticleStockChangesIdSchema>, params: GetArticleStockChangesParams = {}): Promise<ArticleStockChangeCollection> | never {
   const articleId = GetArticleStockChangesIdSchema.parse(id)
-  const query = PaginationParamsSchema.parse(params)
+  const query = PaginationInputSchema.parse(params)
 
   const response = await GET<z.input<typeof ArticleStockChangeCollectionSchema>>(`articles/${articleId}/stock-changes`, query)
 
-  return validateArticleStockChangeCollection(response)
+  return ArticleStockChangeCollectionSchema.parse(response)
 }

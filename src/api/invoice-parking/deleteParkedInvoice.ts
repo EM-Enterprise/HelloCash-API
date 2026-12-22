@@ -1,12 +1,6 @@
 import POST from '@/fetch/POST'
+import { DeleteParkedInvoiceInput, DeleteParkedInvoiceInputSchema } from '@/schemas/invoice-parking/DeleteParkedInvoiceInput'
 import { z } from 'zod'
-
-export const DeleteParkedInvoiceSchema = z.object({
-  employee_id: z.number().int().min(1),
-  reason: z.string().min(1).max(255),
-})
-
-export type DeleteParkedInvoiceProps = z.infer<typeof DeleteParkedInvoiceSchema>
 
 const DeleteParkedInvoiceIdSchema = z.number().int()
 
@@ -32,9 +26,9 @@ const DeleteParkedInvoiceIdSchema = z.number().int()
  *
  * @see https://myhellocash.com/api/v2/parked-invoices/{id}/discard
  */
-export async function deleteParkedInvoice(id: number, params: DeleteParkedInvoiceProps): Promise<void> {
+export async function deleteParkedInvoice(id: number, params: DeleteParkedInvoiceInput): Promise<void> {
   const invoiceId = DeleteParkedInvoiceIdSchema.parse(id)
-  const body = DeleteParkedInvoiceSchema.parse(params)
+  const body = DeleteParkedInvoiceInputSchema.parse(params)
 
   await POST<void>(`parked-invoices/${invoiceId}/discard`, body)
 }
