@@ -1,5 +1,5 @@
 import { ParkedInvoiceResourceSchema } from '@/schemas/invoice-parking/ParkedInvoiceResource'
-import { useSchema } from '@/schemas/utils/useSchema'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 import { z } from 'zod'
 
 export const ParkedInvoiceItemSchema = z.object({
@@ -27,7 +27,4 @@ export const ParkedInvoiceDetailResourceSchema = ParkedInvoiceResourceSchema.saf
 
 export type ParkedInvoiceDetailResource = z.infer<typeof ParkedInvoiceDetailResourceSchema>
 
-export const { getDummyParkedInvoiceDetailResource, safeParseParkedInvoiceDetailResource, validateParkedInvoiceDetailResource } = useSchema(
-  ParkedInvoiceDetailResourceSchema,
-  'ParkedInvoiceDetailResource',
-)
+export const { instantiateParkedInvoiceDetailResource, safeParseParkedInvoiceDetailResource, validateParkedInvoiceDetailResource } = createSchemaUtils({ ParkedInvoiceDetailResourceSchema })

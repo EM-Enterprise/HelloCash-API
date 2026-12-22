@@ -1,5 +1,5 @@
 import { DateTimeSchema } from '@/schemas/Shared/DateTimeSchema'
-import { useSchema } from '@/schemas/utils/useSchema'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 import { z } from 'zod'
 
 export const OfferResourceSchema = z.object({
@@ -23,4 +23,4 @@ export const OfferResourceSchema = z.object({
 })
 
 export type OfferResource = z.infer<typeof OfferResourceSchema>
-export const { safeParseOfferResource, validateOfferResource } = useSchema(OfferResourceSchema, 'OfferResource')
+export const { safeParseOfferResource, validateOfferResource } = createSchemaUtils({ OfferResourceSchema })

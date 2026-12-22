@@ -1,4 +1,4 @@
-import { useSchema } from '@/schemas/utils/useSchema'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 import { z } from 'zod'
 
 /**
@@ -27,4 +27,4 @@ export const ArticleResourceSchema = z.object({
 
 export type ArticleResource = z.infer<typeof ArticleResourceSchema>
 
-export const { getDummyArticleResource, safeParseArticleResource, validateArticleResource } = useSchema(ArticleResourceSchema, 'ArticleResource')
+export const { instantiateArticleResource, safeParseArticleResource, validateArticleResource } = createSchemaUtils({ ArticleResourceSchema })

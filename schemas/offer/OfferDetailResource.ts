@@ -1,5 +1,5 @@
 import { OfferResourceSchema } from '@/schemas/offer/OfferResource'
-import { useSchema } from '@/schemas/utils/useSchema'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 import { z } from 'zod'
 
 export const OfferItemSchema = z.object({
@@ -34,4 +34,4 @@ export const OfferDetailResourceSchema = OfferResourceSchema.safeExtend({
 })
 
 export type OfferDetailResource = z.infer<typeof OfferDetailResourceSchema>
-export const { safeParseOfferDetailResource, validateOfferDetailResource } = useSchema(OfferDetailResourceSchema, 'OfferDetailResource')
+export const { safeParseOfferDetailResource, validateOfferDetailResource } = createSchemaUtils({ OfferDetailResourceSchema })

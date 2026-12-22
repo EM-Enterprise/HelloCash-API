@@ -1,7 +1,7 @@
 import PUT from '@/fetch/PUT'
 import { ArticleDetailResourceSchema, ArticleDetailResource } from '@/schemas/article/ArticleDetailResource'
 import { createResourceResponseSchema } from '@/schemas/Shared/createResourceResponseSchema'
-import { useSchema } from '@/schemas/utils/useSchema'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 import { z } from 'zod'
 
 /**
@@ -61,7 +61,7 @@ export const UpdateArticleSchema = z.object({
 })
 
 export type UpdateArticleParams = z.input<typeof UpdateArticleSchema>
-export const { getDummyUpdateArticle, safeParseUpdateArticle, validateUpdateArticle } = useSchema(UpdateArticleSchema, 'UpdateArticle')
+export const { instantiateUpdateArticle, safeParseUpdateArticle, validateUpdateArticle } = createSchemaUtils({ UpdateArticleSchema })
 
 const UpdateArticleIdSchema = z.number().int()
 

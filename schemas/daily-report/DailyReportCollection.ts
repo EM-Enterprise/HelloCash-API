@@ -1,7 +1,7 @@
 import { DailyReportResourceSchema } from '@/schemas/daily-report/DailyReportResource'
 import { createCollectionSchema } from '@/schemas/Shared/createCollectionSchema'
 import { DateSchema } from '@/schemas/Shared/DateTimeSchema'
-import { useSchema } from '@/schemas/utils/useSchema'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 import { z } from 'zod'
 
 /**
@@ -39,4 +39,4 @@ export const DailyReportCollectionSchema = createCollectionSchema(DailyReportRes
 
 export type DailyReportCollection = z.infer<typeof DailyReportCollectionSchema>
 
-export const { getDummyDailyReportCollection, safeParseDailyReportCollection, validateDailyReportCollection } = useSchema(DailyReportCollectionSchema, 'DailyReportCollection')
+export const { instantiateDailyReportCollection, safeParseDailyReportCollection, validateDailyReportCollection } = createSchemaUtils({ DailyReportCollectionSchema })

@@ -1,5 +1,5 @@
 import { DateTimeSchema } from '@/schemas/Shared/DateTimeSchema'
-import { useSchema } from '@/schemas/utils/useSchema'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 import { z } from 'zod'
 
 /**
@@ -24,4 +24,4 @@ export const DailyReportResourceSchema = z.object({
 
 export type DailyReportResource = z.infer<typeof DailyReportResourceSchema>
 
-export const { getDummyDailyReportResource, safeParseDailyReportResource, validateDailyReportResource } = useSchema(DailyReportResourceSchema, 'DailyReportResource')
+export const { instantiateDailyReportResource, safeParseDailyReportResource, validateDailyReportResource } = createSchemaUtils({ DailyReportResourceSchema })

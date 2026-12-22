@@ -1,5 +1,3 @@
-import { useSchema } from '@/schemas/utils/useSchema'
-
 export type { ArticleResource } from '@/schemas/article/ArticleResource'
 export type { ArticleDetailResource } from '@/schemas/article/ArticleDetailResource'
 // export type { ArticleCollection } from '@/schemas/article/ArticleCollection'

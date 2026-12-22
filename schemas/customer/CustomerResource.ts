@@ -1,5 +1,5 @@
 import { DateSchema } from '@/schemas/Shared/DateTimeSchema'
-import { useSchema } from '@/schemas/utils/useSchema'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 import { z } from 'zod'
 
 export const CustomerResourceSchema = z.object({
@@ -29,4 +29,4 @@ export const CustomerResourceSchema = z.object({
 
 export type CustomerResource = z.infer<typeof CustomerResourceSchema>
 
-export const { getDummyCustomerResource, safeParseCustomerResource, validateCustomerResource } = useSchema(CustomerResourceSchema, 'CustomerResource')
+export const { instantiateCustomerResource, safeParseCustomerResource, validateCustomerResource } = createSchemaUtils({ CustomerResourceSchema })

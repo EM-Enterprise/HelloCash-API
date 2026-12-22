@@ -1,7 +1,7 @@
 import { ArticleCategoryResourceSchema } from '@/schemas/article-category/ArticleCategoryResource'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 import { ArticleResourceSchema } from '@/schemas/article/ArticleResource'
 import { DateTimeSchema } from '@/schemas/Shared/DateTimeSchema'
-import { useSchema } from '@/schemas/utils/useSchema'
 import { z } from 'zod'
 
 /**
@@ -70,4 +70,4 @@ export const ArticleDetailResourceSchema = ArticleResourceSchema.safeExtend({
 
 export type ArticleDetailResource = z.infer<typeof ArticleDetailResourceSchema>
 
-export const { getDummyArticleDetailResource, safeParseArticleDetailResource, validateArticleDetailResource } = useSchema(ArticleDetailResourceSchema, 'ArticleDetailResource')
+export const { instantiateArticleDetailResource, safeParseArticleDetailResource, validateArticleDetailResource } = createSchemaUtils({ ArticleDetailResourceSchema })

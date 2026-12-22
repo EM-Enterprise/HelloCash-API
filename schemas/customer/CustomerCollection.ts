@@ -1,6 +1,6 @@
 import { CustomerResourceSchema } from '@/schemas/customer/CustomerResource'
 import { createCollectionSchema } from '@/schemas/Shared/createCollectionSchema'
-import { useSchema } from '@/schemas/utils/useSchema'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 import { z } from 'zod'
 
 /**
@@ -16,4 +16,4 @@ export const CustomerCollectionSchema = createCollectionSchema(CustomerResourceS
 
 export type CustomerCollection = z.infer<typeof CustomerCollectionSchema>
 
-export const { getDummyCustomerCollection, safeParseCustomerCollection, validateCustomerCollection } = useSchema(CustomerCollectionSchema, 'CustomerCollection')
+export const { instantiateCustomerCollection, safeParseCustomerCollection, validateCustomerCollection } = createSchemaUtils({ CustomerCollectionSchema })

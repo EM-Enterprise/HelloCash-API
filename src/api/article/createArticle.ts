@@ -1,7 +1,7 @@
 import POST from '@/fetch/POST'
 import { ArticleDetailResourceSchema, ArticleDetailResource } from '@/schemas/article/ArticleDetailResource'
 import { createResourceResponseSchema } from '@/schemas/Shared/createResourceResponseSchema'
-import { useSchema } from '@/schemas/utils/useSchema'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 import { z } from 'zod'
 
 /**
@@ -64,7 +64,7 @@ export const CreateArticleSchema = z.object({
 
 export type CreateArticleParams = z.input<typeof CreateArticleSchema>
 
-export const { getDummyCreateArticleParams, safeParseCreateArticleParams, validateCreateArticleParams } = useSchema(CreateArticleSchema, 'CreateArticleParams')
+export const { instantiateCreateArticleParams, safeParseCreateArticleParams, validateCreateArticleParams } = createSchemaUtils({ CreateArticleParamsSchema: CreateArticleSchema })
 
 const CreateArticleResponseSchema = createResourceResponseSchema(ArticleDetailResourceSchema)
 

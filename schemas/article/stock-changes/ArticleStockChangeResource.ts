@@ -1,5 +1,5 @@
 import { DateTimeSchema } from '@/schemas/Shared/DateTimeSchema'
-import { useSchema } from '@/schemas/utils/useSchema'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 import { z } from 'zod'
 
 /**
@@ -25,4 +25,4 @@ export const ArticleStockChangeResourceSchema = z.object({
 
 export type ArticleStockChangeResource = z.infer<typeof ArticleStockChangeResourceSchema>
 
-export const { getDummyArticleStockChangeResource, safeParseArticleStockChangeResource, validateArticleStockChangeResource } = useSchema(ArticleStockChangeResourceSchema, 'ArticleStockChangeResource')
+export const { instantiateArticleStockChangeResource, safeParseArticleStockChangeResource, validateArticleStockChangeResource } = createSchemaUtils({ ArticleStockChangeResourceSchema })

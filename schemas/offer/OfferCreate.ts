@@ -1,4 +1,4 @@
-import { useSchema } from '@/schemas/utils/useSchema'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 import { z } from 'zod'
 
 const CreateOfferItemSchema = z.object({
@@ -26,4 +26,4 @@ export const CreateOfferSchema = z.object({
 
 export type CreateOfferParams = z.input<typeof CreateOfferSchema>
 
-export const { validateCreateOffer, safeParseCreateOffer } = useSchema(CreateOfferSchema, 'CreateOffer')
+export const { validateCreateOffer, safeParseCreateOffer } = createSchemaUtils({ CreateOfferSchema })

@@ -1,6 +1,6 @@
 import { InvoiceResourceSchema } from '@/schemas/invoice/InvoiceResource'
 import { DateTimeSchema } from '@/schemas/Shared/DateTimeSchema'
-import { useSchema } from '@/schemas/utils/useSchema'
+import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 import { z } from 'zod'
 
 const InvoiceCustomerSchema = z.object({
@@ -145,4 +145,4 @@ export const InvoiceDetailResourceSchema = z.object({
 
 export type InvoiceDetailResource = z.infer<typeof InvoiceDetailResourceSchema>
 
-export const { safeParseInvoiceDetailResource, validateInvoiceDetailResource, getDummyInvoiceDetailResource } = useSchema(InvoiceDetailResourceSchema, 'InvoiceDetailResource')
+export const { safeParseInvoiceDetailResource, validateInvoiceDetailResource, instantiateInvoiceDetailResource } = createSchemaUtils({ InvoiceDetailResourceSchema })
