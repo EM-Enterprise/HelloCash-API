@@ -3,7 +3,7 @@ import { DateTimeSchema } from '@/schemas/Shared/DateTimeSchema'
 import { createSchemaUtils } from '@marty-byrde/zod-utilities'
 import { z } from 'zod'
 
-const InvoiceCustomerSchema = z.object({
+const InvoiceDetailCustomerSchema = z.object({
   id: z.number().int().nullable(),
   name: z.string(),
   salutation: z.string().nullable(),
@@ -19,7 +19,7 @@ const InvoiceCustomerSchema = z.object({
   uid_number: z.string().nullable(),
 })
 
-export type InvoiceCustomer = z.infer<typeof InvoiceCustomerSchema>
+export type InvoiceDetailCustomer = z.infer<typeof InvoiceDetailCustomerSchema>
 
 const InvoiceCompanySchema = z.object({
   name: z.string(),
@@ -132,7 +132,7 @@ export const InvoiceDetailResourceSchema = z.object({
   written_off: InvoiceWriteoffSchema.nullable(),
   correction: InvoiceCorrectionSchema.nullable().optional(),
 
-  customer: InvoiceCustomerSchema.nullable(),
+  customer: InvoiceDetailCustomerSchema.nullable(),
   company: InvoiceCompanySchema,
 
   items: z.array(InvoiceItemSchema),
