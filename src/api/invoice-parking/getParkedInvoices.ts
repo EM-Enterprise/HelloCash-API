@@ -1,9 +1,7 @@
 import { z } from 'zod'
-import { PaginationInputSchema } from '@/schemas/Shared/PaginationSchema'
+import { PaginationInput, PaginationInputSchema } from '@/schemas/Shared/PaginationSchema'
 import GET from '@/fetch/GET'
-import { ParkedInvoiceCollection, ParkedInvoiceCollectionSchema, validateParkedInvoiceCollection } from '@/schemas/invoice-parking/ParkedInvoiceCollection'
-
-export type GetParkedInvoicesParams = z.input<typeof PaginationInputSchema>
+import { ParkedInvoiceCollection, ParkedInvoiceCollectionSchema } from '@/schemas/invoice-parking/ParkedInvoiceCollection'
 
 /**
  * Retrieves a paginated collection of open parked invoices.
@@ -22,10 +20,10 @@ export type GetParkedInvoicesParams = z.input<typeof PaginationInputSchema>
  *
  * @see https://myhellocash.com/api/v2/parked-invoices
  */
-export async function getParkedInvoices(params: GetParkedInvoicesParams = {}): Promise<ParkedInvoiceCollection> {
+export async function getParkedInvoices(params: PaginationInput = {}): Promise<ParkedInvoiceCollection> {
   const query = PaginationInputSchema.parse(params)
 
   const response = await GET<z.input<typeof ParkedInvoiceCollectionSchema>>('parked-invoices', query)
 
-  return validateParkedInvoiceCollection(response)
+  return ParkedInvoiceCollectionSchema.parse(response)
 }

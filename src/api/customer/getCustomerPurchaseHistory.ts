@@ -1,6 +1,6 @@
 import GET from '@/fetch/GET'
+import { GetInvoicesInput, GetInvoicesInputSchema } from '@/schemas/invoice/GetInvoicesInput'
 import { InvoiceCollection, InvoiceCollectionSchema } from '@/schemas/invoice/InvoiceCollection'
-import { GetInvoicesParams, GetInvoicesParamsSchema } from '@/src/api/invoice/getInvoices'
 import { z } from 'zod'
 
 const GetCustomerPurchaseHistoryIdSchema = z.number().int()
@@ -29,9 +29,9 @@ const GetCustomerPurchaseHistoryIdSchema = z.number().int()
  *
  * @see https://myhellocash.com/api/v2/customers/{id}/invoices
  */
-export async function getCustomerPurchaseHistory(id: z.infer<typeof GetCustomerPurchaseHistoryIdSchema>, params: GetInvoicesParams = {}): Promise<InvoiceCollection> {
+export async function getCustomerPurchaseHistory(id: z.infer<typeof GetCustomerPurchaseHistoryIdSchema>, params: GetInvoicesInput = {}): Promise<InvoiceCollection> {
   const customerId = GetCustomerPurchaseHistoryIdSchema.parse(id)
-  const query = GetInvoicesParamsSchema.parse(params)
+  const query = GetInvoicesInputSchema.parse(params)
 
   const response = await GET<z.input<typeof InvoiceCollectionSchema>>(`customers/${customerId}/invoices`, query)
 
