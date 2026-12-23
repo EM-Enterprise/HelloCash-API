@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  packages: read
   pages: write
   id-token: write
 
@@ -27,13 +28,21 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: 24.22.1
+          registry-url: https://npm.pkg.github.com
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: "12.16.1"
 
       - name: Install Dependencies
-        run: yarn --frozen-lockfile
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm i --frozen-lockfile
 
       - name: Generate Documentation
         run: |
-          npm run docs
+          pnpm run docs
 
       - name: Upload Documentation to GitHub Pages
         id: "upload-documentation"
