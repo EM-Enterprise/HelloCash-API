@@ -1,4 +1,5 @@
 import httpRequest from '@/fetch/HttpRequest'
+import { HttpRequestInput } from '@/schemas/fetch/HttpRequest'
 
 export type QueryParamValue = string | number | boolean | null | undefined | readonly (string | number | boolean)[]
 export type QueryParams = Record<string, QueryParamValue>
@@ -12,10 +13,11 @@ export type QueryParams = Record<string, QueryParamValue>
  *
  * @param subRoute - The API route relative to the base URL.
  * @param queryParams - Optional query parameters.
+ * @param options - Optional response format; defaults to JSON.
  * @internal
  * @returns The response data.
  */
-export default async function GET<T>(subRoute: string, queryParams?: QueryParams): Promise<T> {
+export default async function GET<T>(subRoute: string, queryParams?: QueryParams, options: Pick<HttpRequestInput, 'responseType'> = {}): Promise<T> {
   const url = new URL(`https://myhellocash.com/api/v2/${subRoute}`)
 
   if (queryParams) {
@@ -33,6 +35,7 @@ export default async function GET<T>(subRoute: string, queryParams?: QueryParams
   }
 
   return httpRequest<T>({
+    ...options,
     method: 'GET',
     endpoint: url.toString(),
   })
