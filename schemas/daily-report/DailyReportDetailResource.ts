@@ -150,7 +150,9 @@ export const DailyReportDetailResourceSchema = z.object({
   to: DateTimeSchema,
 
   currency: z.string(),
-  tax_benefit: z.string(),
+  tax_benefit_type: z.enum(['none', 'small_business', 'differential_taxation', 'other']),
+  /** @deprecated Use tax_benefit_type instead. */
+  tax_benefit: z.enum(['none', 'small_business', 'differential_taxation', 'other']),
   invoice_count: z.number().int(),
 
   receipt_numbers: DailyReportReceiptNumbersSchema,
