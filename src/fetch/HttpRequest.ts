@@ -20,19 +20,36 @@ export interface RequestProps {
  * @internal
  */
 export default async function httpRequest<T>(props: HttpRequestInput): Promise<T | never> {
-  const { endpoint, method, body } = HttpRequestInputSchema.parse(props)
+  const { endpoint, method, body, responseType } = HttpRequestInputSchema.parse(props)
 
   const headers = new Headers()
   headers.set('Content-Type', 'application/json')
   headers.set('Authorization', getAuthorization())
 
+  switch (responseType) {
+    case 'json': {
+      headers.set('Accept', 'application/json')
+      break
+    }
+
+    case 'pdf/arraybuffer': {
+      headers.set('Accept', 'application/pdf')
+      break
+    }
+  }
+
   const response = await fetch(endpoint, { method, headers, body })
 
-  let responseText = await response.text()
-
   if (!response.ok) {
-    throw new HttpError(response.status, responseText)
+    throw new HttpError(response.status, await response.text())
   }
+
+  if (responseType === 'pdf/arraybuffer') {
+    const buffer = await response.arrayBuffer()
+    return buffer as T
+  }
+
+  const responseText = await response.text()
 
   if (responseText.trim().length === 0) {
     return undefined as T

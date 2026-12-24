@@ -15,6 +15,7 @@ export class HttpError extends Error {
 export const HttpRequestInputSchema = z.object({
   endpoint: z.string(),
   method: z.enum(['GET', 'POST', 'PUT', 'DELETE']),
+  responseType: z.enum(['json', 'pdf/arraybuffer']).default('json'),
   body: z
     .union([z.string(), z.number().transform((v) => v.toString()), z.record(z.string(), z.unknown()).transform((o) => JSON.stringify(o)), z.array(z.any()).transform((a) => JSON.stringify(a))])
     .optional(),

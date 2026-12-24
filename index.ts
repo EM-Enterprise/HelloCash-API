@@ -7,6 +7,8 @@ import * as dailyReportFunctions from '@/api/daily-report/_export'
 import * as invoiceFunctions from '@/api/invoice/_export'
 import * as invoiceParkingFunctions from '@/api/invoice-parking/_export'
 import * as offerFunctions from '@/api/offer/_export'
+import * as revenueFunctions from '@/api/revenue/_export'
+import * as employeeFunctions from '@/api/employee/_export'
 
 type ArticleFunctionType = typeof articleFunctions
 type CategoryFunctionType = typeof categoryFunctions
@@ -15,8 +17,19 @@ type DailyReportFunctionType = typeof dailyReportFunctions
 type InvoiceFunctionType = typeof invoiceFunctions
 type InvoiceParkingFunctionType = typeof invoiceParkingFunctions
 type OfferFunctionType = typeof offerFunctions
+type RevenueFunctionType = typeof revenueFunctions
+type EmployeeFunctionType = typeof employeeFunctions
 
-interface Hellocash extends InvoiceFunctionType, CustomerFunctionType, ArticleFunctionType, CategoryFunctionType, DailyReportFunctionType, InvoiceParkingFunctionType, OfferFunctionType {}
+interface Hellocash
+  extends InvoiceFunctionType,
+    CustomerFunctionType,
+    ArticleFunctionType,
+    CategoryFunctionType,
+    DailyReportFunctionType,
+    InvoiceParkingFunctionType,
+    OfferFunctionType,
+    RevenueFunctionType,
+    EmployeeFunctionType {}
 
 class Hellocash {
   constructor(authorizationToken: string) {
@@ -29,6 +42,8 @@ class Hellocash {
     Object.assign(this, invoiceFunctions)
     Object.assign(this, invoiceParkingFunctions)
     Object.assign(this, offerFunctions)
+    Object.assign(this, revenueFunctions)
+    Object.assign(this, employeeFunctions)
   }
 }
 
